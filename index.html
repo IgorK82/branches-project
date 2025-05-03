@@ -4,19 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Project</title>
-    
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
+            transition: background-color 0.3s, color 0.3s;
         }
-        h1 {
-            color: #4CAF50;
+        .dark-theme {
+            background-color: #333;
+            color: #fff;
+        }
+        .light-theme {
+            background-color: #fff;
+            color: #000;
         }
     </style>
 </head>
-<body>
-
+<body class="light-theme">
     <h1>Welcome to My Project</h1>
     <p>This is a simple HTML page for testing.</p>
 
@@ -30,5 +33,27 @@
         <input type="email" id="email" name="email"><br><br>
         <input type="submit" value="Submit">
     </form>
+
+    <!-- Переключатель тем -->
+    <button id="themeToggle">Switch to Dark Theme</button>
+
+    <script>
+        const button = document.getElementById('themeToggle');
+        let darkMode = false;
+
+        button.addEventListener('click', () => {
+            darkMode = !darkMode;
+            if (darkMode) {
+                document.body.classList.remove('light-theme');
+                document.body.classList.add('dark-theme');
+                button.textContent = 'Switch to Light Theme';
+            } else {
+                document.body.classList.remove('dark-theme');
+                document.body.classList.add('light-theme');
+                button.textContent = 'Switch to Dark Theme';
+            }
+        });
+    </script>
 </body>
 </html>
+
